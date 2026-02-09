@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroSmart — Խելացի ջերմոցներ</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f7f6;
+  color: #1e2b28;
+  scroll-behavior: smooth;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  padding: 16px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  z-index: 100;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f7a5b;
+  cursor: pointer;
+}
+
+nav a, nav button {
+  margin-left: 14px;
+  text-decoration: none;
+  background: none;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  color: #1e2b28;
+}
+
+.primary {
+  background: #1f7a5b;
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 6px;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  padding: 120px 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(
+      rgba(31,122,91,.75),
+      rgba(31,122,91,.75)
+    ),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuKDe3ayLnG-NXFOE2FvYOFPVNIv_z6b7TqQ&s")
+    center/cover no-repeat;
+}
+
+.hero h1 {
+  font-size: 44px;
+  animation: fadeDown 1s ease;
+}
+
+.hero p {
+  max-width: 760px;
+  margin: 20px auto 0;
+  font-size: 18px;
+  animation: fadeUp 1.2s ease;
+}
+
+/* SECTIONS */
+section {
+  padding: 80px 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+h2 {
+  color: #1f7a5b;
+  font-size: 34px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap: 28px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+  transition: transform .3s, box-shadow .3s;
+  animation: fadeUp .8s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.08);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.map {
+  height: 200px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* INFO */
+.info {
+  max-width: 900px;
+  margin: auto;
+  font-size: 17px;
+  line-height: 1.7;
+  animation: fadeUp 1s ease;
+}
+
+/* FOOTER */
+footer {
+  background: #182422;
+  color: white;
+  text-align: center;
+  padding: 40px;
+  margin-top: 80px;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+}
+
+.modal-content {
+  background: white;
+  padding: 24px;
+  max-width: 340px;
+  margin: 100px auto;
+  border-radius: 12px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body id="home">
+
+<header>
+  <div class="logo" onclick="goHome()">AgroSmart</div>
+  <nav>
+    <a href="#regions">Տարածաշրջաններ</a>
+    <a href="#about">Մեր մասին</a>
+    <a href="#contact">Հետադարձ կապ</a>
+    <button onclick="openModal('login')">Մուտք</button>
+    <button class="primary" onclick="openModal('register')">Գրանցում</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Խելացի ջերմոցներ՝ նոր սերնդի գյուղատնտեսություն</h1>
+  <p>
+    AgroSmart-ը ներդրումային հարթակ է, որը համատեղում է
+    ավտոմատացված ջերմոցները, մաքուր օդի տեխնոլոգիաները
+    և տվյալահեն կառավարումը։
+  </p>
+</div>
+
+<section id="regions">
+<h2>Տարածաշրջաններ</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1582515073490-dc0c9a1f5d89">
+<h3>Զովունի – Քանաքեռավան</h3>
+<p>
+Տարածաշրջանը հագեցած է խելացի ջերմոցներով,
+որտեղ իրականացվում է ջերմաստիճանի,
+խոնավության և օդի մաքրման ամբողջական վերահսկում։
+</p>
+<div id="map1" class="map"></div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae">
+<h3>Պտղնի</h3>
+<p>
+Այստեղ կիրառվում են CO₂-ի կառավարման համակարգեր,
+ավտոմատ ոռոգում և լուսավորման սենսորներ,
+որոնք բարձրացնում են բերքատվությունը։
+</p>
+<div id="map2" class="map"></div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1598514982611-0c6d5b72a8a4">
+<h3>Նաիրիի տարածաշրջան</h3>
+<p>
+Նաիրիում տեղակայված ջերմոցները
+աշխատում են տվյալների վերլուծության հիման վրա՝
+ապահովելով կայուն արտադրություն ամբողջ տարվա ընթացքում։
+</p>
+<div id="map3" class="map"></div>
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<h2>Խելացի ջերմոցների գործունեությունը</h2>
+<div class="info">
+Խելացի ջերմոցները հանդիսանում են փակ էկոհամակարգեր,
+որտեղ օդը մաքրվում է բազմաստիճան ֆիլտրերով,
+կարգավորվում է CO₂-ի մակարդակը,
+իսկ ջերմաստիճանն ու խոնավությունը
+վերահսկվում են սենսորային համակարգերով։
+
+Բոլոր տվյալները հավաքվում են իրական ժամանակում
+և վերլուծվում են ծրագրային համակարգի կողմից,
+ինչի շնորհիվ նվազեցվում են ռիսկերը
+և բարձրանում է արտադրության արդյունավետությունը։
+</div>
+</section>
+
+<section id="contact">
+<h2>Հետադարձ կապ</h2>
+<div class="info">
+<p>Էլ․ փոստ՝ info@agrosmart.am</p>
+<p>Հեռախոս՝ +374 77 123456</p>
+<p>
+Մեր թիմը պատրաստ է պատասխանել ձեր բոլոր հարցերին
+և ներկայացնել ներդրումային հնարավորությունները։
+</p>
+</div>
+</section>
+
+<footer>
+© 2026 AgroSmart — Բոլոր իրավունքները պաշտպանված են
+</footer>
+
+<!-- MODALS -->
+<div class="modal" id="login">
+  <div class="modal-content">
+    <h3>Մուտք</h3>
+    <input placeholder="Email">
+    <input type="password" placeholder="Գաղտնաբառ">
+    <button class="primary">Մուտք</button>
+    <p onclick="closeModal()">Փակել</p>
+  </div>
+</div>
+
+<div class="modal" id="register">
+  <div class="modal-content">
+    <h3>Գրանցում</h3>
+    <input placeholder="Անուն">
+    <input placeholder="Email">
+    <input type="password" placeholder="Գաղտնաբառ">
+    <button class="primary">Գրանցվել</button>
+    <p onclick="closeModal()">Փակել</p>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+function goHome(){ location.href="#home"; }
+function openModal(id){ document.getElementById(id).style.display="block"; }
+function closeModal(){ document.querySelectorAll(".modal").forEach(m=>m.style.display="none"); }
+
+function initMap(id, lat, lng){
+  const map = L.map(id).setView([lat,lng],13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  L.marker([lat,lng]).addTo(map);
+}
+
+initMap("map1",40.21,44.53);
+initMap("map2",40.22,44.56);
+initMap("map3",40.33,44.38);
+</script>
+
+</body>
+</html>
